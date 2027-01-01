@@ -5,7 +5,7 @@
 # fixtures, spikes, docs, env files and host build output. Same stage plan as apps/api/Dockerfile.
 
 # ---- base: pinned Node 24 LTS (ADR-0001: node:24-trixie-slim by digest). No apt packages.
-FROM node:24.22.3-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0 AS base
+FROM node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS base
 ENV NODE_ENV=production \
     CHECKPOINT_DISABLE=1 \
     SCARF_ANALYTICS=false \
@@ -73,7 +73,7 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked \
     done
 
 # ---- runtime: Debian trixie-slim plus the Node binary of the pinned node image (decision R1-03, as in the api image).
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS runtime
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS runtime
 ENV NODE_ENV=production \
     CHECKPOINT_DISABLE=1 \
     SCARF_ANALYTICS=false
