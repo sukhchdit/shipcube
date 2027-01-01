@@ -21,7 +21,7 @@ name: shipcube
 
 services:
   postgres:
-    image: postgres:18@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42
+    image: postgres:19@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
     command: ['postgres', '-c', 'wal_level=replica']
     env_file:
       - infra/local/env/postgres.env
@@ -41,7 +41,7 @@ services:
       - no-new-privileges:true
 
   redis:
-    image: valkey/valkey:8.1-alpine@sha256:2602ace2be6569bc2bbb06f873776516ab9089821525be34f4305c67eb9db02a
+    image: valkey/valkey:8.1-alpine@sha256:082126f460d612af52b7266ca1b20e870a2f03487c680fabd1d6c053f6d2d6b1
     # ACL users api, worker and healthcheck; default off (platform.md §2.2). BullMQ requires noeviction.
     command: ['valkey-server', '--aclfile', '/etc/valkey/users.acl', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
     env_file:
@@ -61,7 +61,7 @@ services:
       - no-new-privileges:true
 
   rustfs:
-    image: rustfs/rustfs:1.0.5@sha256:b81d16a90ee25bd9511280127ca1471788c6e874cf0f0da759645f46b2dc1d74
+    image: rustfs/rustfs:1.1.0@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620
     env_file:
       - infra/local/env/rustfs.env
     environment:
@@ -83,7 +83,7 @@ services:
       - no-new-privileges:true
 
   storage-init:
-    image: amazon/aws-cli:2.40.3@sha256:33a16c53ea442e918b58df67301ad76a8fb57082c39f7e78753b898c3f3e87c2
+    image: amazon/aws-cli:2.44.8@sha256:907b541299a1205cec6fb80ac7c4aec3c7bff7159b1cf5e2241a03fe253e60a1
     entrypoint: ['/bin/sh', '/scripts/storage-init.sh']
     env_file:
       - infra/local/env/rustfs.env
@@ -102,7 +102,7 @@ services:
         condition: service_healthy
 
   mailpit:
-    image: axllent/mailpit:v1.33@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce
+    image: axllent/mailpit:v1.35@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
     ports:
       - '127.0.0.1:${MAILPIT_SMTP_HOST_PORT:-1025}:1025'
       - '127.0.0.1:${MAILPIT_UI_HOST_PORT:-8025}:8025'
